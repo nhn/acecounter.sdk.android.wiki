@@ -2,9 +2,9 @@
 
 ## 사용 가능 환경
 
-- minSdkVersion : 17 (jellybeans)
-- targetSdkVersion : 29 (Android10)
-- **네트워크 연결 필수**(오프라인 사용 불가)불가)
+- minSdkVersion: 17 (jellybeans)
+- targetSdkVersion: 29 (Android10)
+- **네트워크 연결 필수**(오프라인 사용 불가)
 
 ## SDK 내부에서 사용중인 permission
 
