@@ -1,0 +1,98 @@
+## Q: 데이터 수집이 정상적으로 이루어지는지 확인하고 싶습니다.
+
+- SDK 를 정상적으로 설치 후 수집 여부 확인하기
+
+  1. [AceCounter](https://www.acecounter.com)에 접속하고 로그인 합니다.
+  2. `분석통계바로가기` 버튼을 선택합니다.
+  3. 왼쪽 메뉴에서 `방문자`의 하위메뉴인 `현재접속중인 방문자`를 선택합니다.
+  4. `최근 수집` 열에 `페이지 뷰` API를 실행한 시간대가 있는지 확인합니다.
+
+---
+
+## Q: 데이터 수집이 안되는 것 같습니다.
+
+- 데이터 수집이 정상적으로 되고 있지 않다면 다음의 사항을 점검해보세요.
+
+### 1단계 : 디버깅 로그 확인하기
+
+- Xcode의 Console 창에 오류 메세지가 없는지 확인합니다.
+- 만약 `error`메시지가 있다면 해당 조치를 취해줍니다.
+
+### 2단계 : 필수 정보 확인
+
+- 필수 설정 정보가 올바르게 입력 되었는지 확인합니다.
+
+  1. [AceCounter](https://www.acecounter.com)에 접속합니다.
+  2. 로그인 후 `서비스 관리`로 이동합니다.
+  3. `분석스크립트`을 선택하여 `GCODE` 를 확인하여 SDK 초기화시 입력한 `GCODE`와 동일한지 확인합니다.
+  4. `정보수정/관리` 를 선택하고 하위의 `서비스정보수정` 을 선택하여 표시된 `앱 이름`과 `어플리케이션 ID`가 SDK 를 사용하려는 모바일 프로젝트와 동일한지 확인합니다.
+
+### 3단계 : 페이지뷰(PageView) 수집 코드 확인
+
+- SDK 연동이 정상적으로 됐다면 `페이지 뷰`가 수집이 되어야 합니다.
+- [설치 가이드](./SDK-설치-가이드)를 참조하여 누락된 사항이 있는지 점검해봅니다.
+
+---
+
+## Q: 배포 전 설치 유입(Install Referrer)동작을 확인하고 싶습니다.
+
+- Debug 모드에서 설치 유입은 다음과 같이 확인 하실 수 있습니다.
+
+### 1단계: AceCounter Plus SDK 설치/실행
+
+1. 단말기의 디버깅 모드를 허용하고 케이블로 연결합니다.
+2. 어플리케이션에 AceCounter Plus SDK를 [설치 가이드](./01.설치-가이드)에 맞추어 설치합니다.
+3. 어플리케이션을 Build/Run 합니다.
+
+### 2단계: 브로드캐스트 생성
+
+- PC의 콘솔(터미널)에서 다음 명령어를 실행 합니다.
+
+```bash
+adb shell am broadcast -a com.android.vending.INSTALL_REFERRER -n
+{application id}/com.acecounter.android.acetm.receiver.AceInstallReceiver
+--es "referrer" "kw%3D000004"
+```
+
+<!--
+
+## Q: 딥링크(DeepLink)동작을 확인하고 싶습니다.
+
+### 1단계: 딥링크 설정 정보가 올바르게 설정 되었는지 확인합니다.
+
+1. 대상 어플리케이션의 `AndroidManifest.xml`를 엽니다.
+2. 대상 Activity에 딥링크 코드가 설정사항을 확인합니다. **딥링크 가이드**
+
+```xml
+<activity
+    android:name=".TargetActivity">
+    <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+
+        <data
+            android:scheme="ACE123456"
+            android:host="open"
+            tools:ignore="AppLinkUrlError" />
+    </intent-filter>
+</activity>
+```
+
+### 2단계: 딥링크 호출하기
+
+- PC의 콘솔(터미널)에서 다음 명령어를 실행 합니다.
+
+```bash
+adb shell am start -a android.intent.action.VIEW -d "ACE123456://open?kw=test"
+```
+
+---
+
+## Q : 테스트시 테스트 폰 또는 특정 단말기의 수집 여부를 확인 하고 싶습니다.
+
+- 몇가지 추가 정보와 함께 수집 확인 요청을 고객센터를 통해서 문의를 주시면 확인해드립니다.
+  1. SDK 정상 설치 후 실행시 Android Studio Logcat 에 `I/[ACE]: [SDK] cid: 1558407807962668885` 와 같이 출력 됩니다.
+  2. 발급 받은 service id와 함께 1번의 cid 값 그리고 실행한 날짜와 시간을 알려주시기 바랍니다.
+
+-->
