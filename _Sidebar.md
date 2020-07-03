@@ -12,6 +12,7 @@
 - [배포 내역](./배포-내역)
 - [FAQ](./FAQ)
 - [마이그레이션 가이드](./마이그레이션-가이드)
+- [WEB SDK](https://github.com/nhn/acecounter.sdk.web/wiki)
 
 <!--
   - [앱링크 관련](./앱링크)
