@@ -19,7 +19,7 @@
 dependencies {
     ...(생략)...
 
-    implementation 'com.acecounter.android.acetm:AceTM:02.01.11'
+    implementation 'com.acecounter.android.acetm:AceTM:02.01.12'
 
     ...(생략)...
 }
