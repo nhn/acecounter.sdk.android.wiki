@@ -13,6 +13,7 @@
 ### 사용자가 작성한 Application 클래스의 **onCreate 함수에 삽입**
 
 ```java
+// in java
 public class MyApplication extends Application {
     @Override
     public void onCreate() {
@@ -20,6 +21,19 @@ public class MyApplication extends Application {
                 .setKey("YOUR_ACECOUNTER_GCODE")
                 .build();
         ACSDK.configure(configuration);
+    }
+}
+```
+
+```kotlin
+// in kotlin
+class MyApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        val configuration = AceConfiguration.AceConfigurationBuilderForOne(this)
+            .setKey("YOUR_ACECOUNTER_GCODE")
+            .build()
+        ACSDK.configure(configuration)
     }
 }
 ```
