@@ -49,6 +49,7 @@ apply plugin: 'com.google.gms.google-services'
 - Application 클래스에서 `초기화`하기:
 
 ```java
+// in java
 public class MyApplication extends Application {
     @Override
     public void onCreate() {
@@ -61,6 +62,7 @@ public class MyApplication extends Application {
 ```
 
 ```kotlin
+// in kotlin
 class MyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
