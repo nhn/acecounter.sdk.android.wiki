@@ -100,6 +100,7 @@ class MyApplication : Application() {
   - SDK 초기화 시 `setGather` 함수를 이용해 `false` 설정하고 사용자가 onCreate/onResume에서 이벤트 이름을 파라미터로 `페이지 뷰` API를 호출해주시기 바랍니다.
 
 ```java
+// in java
 public class MyApplication extends Application {
     @Override
     public void onCreate() {
@@ -108,6 +109,20 @@ public class MyApplication extends Application {
                 .setGather(false)
                 .build();
         ACSDK.configure(configuration);
+    }
+}
+```
+
+```kotlin
+// in kotlin
+class MyApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        val configuration = AceConfiguration.AceConfigurationBuilderForOne(this)
+            .setKey("YOUR_ACECOUNTER_GCODE")
+            .setGather(false)
+            .build()
+        ACSDK.configure(configuration)
     }
 }
 ```
