@@ -60,6 +60,18 @@ public class MyApplication extends Application {
 }
 ```
 
+```kotlin
+class MyApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        val configuration = AceConfiguration.AceConfigurationBuilderForOne(this)
+            .setKey("YOUR_ACECOUNTER_GCODE")
+            .build()
+        ACSDK.configure(configuration)
+    }
+}
+```
+
 ---
 
 ## 난독화(ProGuard, DexGuard) 적용 유의점
