@@ -40,7 +40,7 @@ apply plugin: 'com.google.gms.google-services'
 
 ## SDK 초기화 하기
 
-- AndroidManifest.xml 에 `Application class` 추가:
+- AndroidManifest.xml 에 `Application class` 가 없을 경우 아래와 같이 추가 합니다.
 
 ```xml
 <application android:name=".MyApplication"/>
