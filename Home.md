@@ -13,8 +13,7 @@
 
 ## 방화벽 설정(필수)
 
-다음 도메인에 대해 양방향 통신이 가능해야 합니다.
-
-- https://policy.acecounter.com
-- https://mbr.acecounter.com:10001
-- https://dnt.acecounter.com
+- 다음 도메인에 대해 양방향 통신이 가능해야 합니다.
+  - https://policy.acecounter.com
+  - https://gmb.acecounter.com/mac
+  - https://cr.acecounter.com/Mobile
