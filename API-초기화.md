@@ -9,6 +9,8 @@
 # SDK 초기화 하기
 
 - SDK 를 ACE Counter 에서 할당 받은 gcode 로 초기화하고 로그전송을 위한 사전 작업을 처리
+- `YOUR_ACECOUNTER_GCODE` 는 [에이스카운터](https://www.acecounter.com)에서 **안드로이드 모바일 앱 서비스로 할당 받은 GCODE를** 사용하셔야 합니다.
+  - Web, iOS의 GCODE와 혼용하시면 옳바른 분석이 되지 않습니다.
 
 ### 사용자가 작성한 Application 클래스의 **onCreate 함수에 삽입**
 
