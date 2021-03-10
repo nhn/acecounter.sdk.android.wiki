@@ -27,7 +27,7 @@
 ```
 
 > 딥링크 scheme는 반드시 대문자 `ACE + 고객 서비스 아이디` 로 구성해야 합니다.  
-> [딥링크 테스트 하기](./FAQ#q-딥링크deeplink동작을-확인하고-싶습니다)
+> [딥링크 테스트 하기](./FAQ#딥링크deeplink동작을-확인하고-싶습니다)
 
 ---
 
@@ -162,4 +162,4 @@ public class AppApplication extends Application {
 }
 ```
 
-[Install Referrer 테스트 하기](./FAQ#q-배포-전-설치-유입install-referrer동작을-확인하고-싶습니다)
+[Install Referrer 테스트 하기](./FAQ#배포-전-설치-유입install-referrer동작을-확인하고-싶습니다)
