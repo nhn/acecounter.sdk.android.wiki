@@ -41,7 +41,7 @@
 - [가이드](./딥링크-푸시-관련#푸시)대로 했지만 추가로 문의 할 경우 다음 정보들과 함께 문의 바랍니다.
   - 푸시 테스트에 사용한 json 정보
   - 푸시 Notification 가 클릭 됐을때 처리하는 **FirebaseMessagingService** 를 구현한 클래스의 **[푸시 API](./딥링크-푸시-관련#푸시)** 코드가 포함된 정보
-  - 푸시 Notification 가 클릭 후 startActivity 되는 Activity에 **onNewIntent()** 메서드 구현 정보
+  - 푸시 Notification 가 클릭 후 startActivity 되는 Activity에 **[onNewIntent](./딥링크-푸시-관련#onnewintent)** 메서드 구현 정보
 
 ---
 
