@@ -6,4 +6,4 @@
 
 ## SDK 다운로드
 
-- github의 releases 에서 [다운로드](https://github.com/nhn/acecounter.sdk.android/releases)
+- Maven 저장소에서 [다운로드](https://search.maven.org/remotecontent?filepath=com/acecounter/ace/ACE/02.02.03/ACE-02.02.03.aar)

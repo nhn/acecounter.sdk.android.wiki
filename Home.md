@@ -2,8 +2,8 @@
 
 ## 사용 가능 환경
 
-- minSdkVersion: 17 (jellybeans)
-- targetSdkVersion: 29 (Android10)
+- minSdkVersion: 19 (Kitkat)
+- targetSdkVersion: 30 (Android 11)
 - java/kotlin
   - java를 기반으로 작성된 SDK
 - **네트워크 연결 필수**(오프라인 사용 불가)

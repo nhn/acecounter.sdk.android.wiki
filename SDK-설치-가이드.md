@@ -10,31 +10,33 @@
 
 - 다음 2가지 방법중 앱 개발 환경에 적합한 방법을 사용해 설치
 - 설치 후 정상적으로 앱 빌드가 되는지 확인합니다.
+- gradle 을 이용한 설치
+  - 프로젝트 수준의 build.gradle 파일에 Maven Central 저장소를 추가합니다.
 
-1. gradle 를 이용한 설치
+1. **루트 모듈의** build.gradle 파일에 다음 코드를 추가하고 `Sync Now` 를 이용해 SDK 를 설치합니다.
 
-- 앱 모듈 프로젝트의 build.gradle 파일에 다음 코드를 추가하고 `Sync Now` 를 이용해 SDK 를 설치합니다.
+```gradle
+...(생략)...
+
+repositories {
+    mavenCentral()
+}
+
+...(생략)...
+```
+
+2. **앱 모듈의** build.gradle 파일에 다음 코드를 추가하고 `Sync Now` 를 이용해 SDK 를 설치합니다.
 
 ```gradle
 dependencies {
     ...(생략)...
 
-    implementation 'com.acecounter.android.acetm:AceTM:02.01.12'
+    implementation 'com.acecounter.ace:ACE:02.02.03'
 
     ...(생략)...
 }
 apply plugin: 'com.google.gms.google-services'
 ```
-
-2. 수동 설치
-
-- 앱 모듈 프로젝트에 libs 폴더에 다운받은 aar 파일을 설치합니다.
-
-![이미지1](./assets/aar_import.png)
-
-- libs 폴더에 대해 앱 모듈 프로젝트 설정을 이용해 dependency 설정 합니다.
-
-![이미지1](./assets/aar_dependency.png)
 
 ---
 
