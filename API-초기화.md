@@ -9,6 +9,8 @@
 
 # SDK 초기화 하기
 
+- AAID 사용을 위해 manifest 파일에 아래 normal permission 을 선언해주세요
+  - `<uses-permission android:name="com.google.android.gms.permission.AD_ID"/>`
 - SDK 를 ACE Counter 에서 할당 받은 gcode 로 초기화하고 로그전송을 위한 사전 작업을 처리
 - `YOUR_ACECOUNTER_GCODE` 는 [에이스카운터](https://www.acecounter.com)에서 **안드로이드 모바일 앱 서비스로 할당 받은 GCODE를** 사용하셔야 합니다.
   - Web, iOS의 GCODE와 혼용하시면 옳바른 분석이 되지 않습니다.

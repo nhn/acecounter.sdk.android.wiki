@@ -8,6 +8,10 @@
   - java를 기반으로 작성된 SDK
 - **네트워크 연결 필수**(오프라인 사용 불가)
 
+## AAID 사용을 위해 manifest 파일에 아래 normal permission 을 선언해주세요
+- com.google.android.gms.permission.AD_ID
+  - [Play Console Help](https://support.google.com/googleplay/android-developer/answer/6048248?hl=en)
+
 ## SDK 내부에서 사용중인 permission
 
 - android.permission.INTERNET
