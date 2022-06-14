@@ -2,7 +2,7 @@
 
 ## 사용 가능 환경
 
-- minSdkVersion: 19 (Kitkat)
+- minSdkVersion: 23 (마시멜로)
 - targetSdkVersion: 30 (Android 11)
 - java/kotlin
   - java를 기반으로 작성된 SDK

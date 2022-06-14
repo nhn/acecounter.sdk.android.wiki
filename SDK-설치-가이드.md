@@ -31,7 +31,7 @@ repositories {
 dependencies {
     ...(생략)...
 
-    implementation 'com.acecounter.ace:ACE:02.02.03'
+    implementation 'com.acecounter.ace:ACE:02.04.01'
 
     ...(생략)...
 }
