@@ -1,8 +1,9 @@
-- ACE Counter 분석시스템으로 로그 전송을 목적으로 하는 SDK 입니다.
+- NHN DATA 분석시스템으로 로그 전송을 목적으로 하는 library 입니다.
+  - 이후 가이드에서는 library 를 SDK 로 통칭합니다.
 
 ## 사용 가능 환경
 
-- minSdkVersion: 29 (안드로이드 10 퀸 케이크)
+- minSdkVersion: 21 (안드로이드 5.0 롤리팝)
 - targetSdkVersion: 33 (안드로이드 13 티라미수)
   - [Google Play 앱의 대상 API 수준 요구사항](https://support.google.com/googleplay/android-developer/answer/11926878)
 - java/kotlin

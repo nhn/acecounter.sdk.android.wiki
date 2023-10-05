@@ -30,7 +30,7 @@ repositories {
 dependencies {
     ...(생략)...
 
-    implementation 'com.acecounter.ace:ACE:02.06.02'
+    implementation 'com.acecounter.ace:ACE:02.08.01'
 
     ...(생략)...
 }
@@ -80,11 +80,11 @@ class MyApplication : Application() {
 ## Application.ActivityLifecycleCallbacks 관련 가이드
 
 - SDK내부에서 기본적으로 [ActivityLifecycleCallbacks](https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks.html)를 사용합니다.
-- [ActivityLifecycleCallbacks](https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks.html)를 사용하면 `Activity.onCreate()` 마다 `ACSDK.send(new IACParamsTrackEvent(...))` 수집 코드를 추가하지않아도 `Application.ActivityLifecycleCallbacks.onActivityCreated()` 에서 Activity 클래스 이름으로 `IACParamsTrackEvent`를 수집 합니다.
+- [ActivityLifecycleCallbacks](https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks.html)를 사용하면 `Activity.onCreate()` 마다 [ACSDK.send(new IACParamsTrackEvent(...))](./페이지-뷰-관련#send) 수집 코드를 추가하지않아도 `Application.ActivityLifecycleCallbacks.onActivityCreated()` 에서 Activity 클래스 이름으로 `IACParamsTrackEvent`를 수집 합니다.
 - **주의**
   - [ActivityLifecycleCallbacks](https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks.html)를 사용할 경우 원하지 않는 Activity가 반복해서 수집될 수 있습니다.
   - 이를 방지하기 위해서는 아래와 같이 SDK 초기화시 `setGather(false)` 를 사용합니다.
-  - [ActivityLifecycleCallbacks](https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks.html)를 비활성화한 경우 수집하려는 `Activity.onCreate()` 마다 `ACSDK.send(new IACParamsTrackEvent(...))` 수집 코드를 추가해주세요.
+  - [ActivityLifecycleCallbacks](https://developer.android.com/reference/android/app/Application.ActivityLifecycleCallbacks.html)를 비활성화한 경우 수집하려는 `Activity.onCreate()` 마다 [ACSDK.send(new IACParamsTrackEvent(...))](./페이지-뷰-관련#send) 수집 코드를 추가해주세요.
 
 ```java
 // in java

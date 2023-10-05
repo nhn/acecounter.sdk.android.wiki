@@ -1,9 +1,9 @@
 - 네이티브 플랫폼
 
-| 플랫폼  | 현황                                                                                                  | 사용 가능 환경                       | 플랫폼 기업명 |
-| ------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------- |
-| iOS     | [배포중](https://github.com/nhn/acecounter.sdk.ios/wiki/SDK-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C)     | object-c, swift 언어 기반 아이폰 앱  | 애플          |
-| Android | [배포중](https://github.com/nhn/acecounter.sdk.android/wiki/SDK-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C) | java, kotlin 언어 기반 안드로이드 앱 | 구글          |
+| 플랫폼  | 현황                                                                                                  | 사용 가능 환경                         | 플랫폼 기업명 |
+| ------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------- | ------------- |
+| iOS     | [배포중](https://github.com/nhn/acecounter.sdk.ios/wiki/SDK-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C)     | objective-c, swift 언어 기반 아이폰 앱 | 애플          |
+| Android | [배포중](https://github.com/nhn/acecounter.sdk.android/wiki/SDK-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C) | java, kotlin 언어 기반 안드로이드 앱   | 구글          |
 
 - 모바일 하이브리드 플랫폼(모바일 개발 프레임워크)
 

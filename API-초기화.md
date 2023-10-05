@@ -2,6 +2,7 @@
 
 - [SDK 초기화 하기](./API-초기화#sdk-초기화-하기)
 - API 가이드
+  - [AceConfigurationBuilderForOne](./API-초기화#aceconfigurationbuilderforone)
   - [configure](./API-초기화#configure)
   - [configureWithCallback(AceConfiguration, ICallbackOfACE)](./API-초기화#configurewithcallbackaceconfiguration-icallbackoface)
 
@@ -46,6 +47,72 @@ class MyApplication : Application() {
 ---
 
 # API 가이드
+
+### AceConfigurationBuilderForOne
+
+- SDK 초기화시 필수, 선택 기능 설정
+
+### 메서드
+
+```java
+public AceConfigurationBuilderForOne(@NonNull Application application)
+```
+
+### 매개변수
+
+- **setDebug(boolean value)**: default 로 `true` 입니다. (선택)
+  - `true` 일 경우, SDK API 를 사용하면서 debug 목적의 NHN DATA 에이스카운터 서버로 전송하는 URL 등의 로그를 Logcat 에 표시합니다.
+  - `false` 일 경우, SDK API 를 사용하면서 최소한의 로그를 Logcat 에 표시합니다.
+- **setGather(boolean value)**: default 로 `true` 입니다. (선택)
+  - `true` 일 경우, 수동으로 SDK API를 실행할때 뿐만아니라, [Application.ActivityLifecycleCallbacks 의 onActivityCreated 메서드가 호출 될때마다](./SDK-설치-가이드#applicationactivitylifecyclecallbacks-관련-가이드) SDK의 [페이지 뷰](./페이지-뷰-관련#send) API를 사용해 NHN DATA 에이스카운터 서버로 Activity 정보를 전송합니다.
+  - `false` 일 경우, Activity 변경시 SDK의 [페이지 뷰](./페이지-뷰-관련#send) API를 실행하지 않으며, 앱개발자가 수동으로 [페이지 뷰](./페이지-뷰-관련#send) API를 실행할 경우에만 Activity 정보를 전송합니다.
+- **setKey(@NonNull String value)**: 에이스카운터에서 할당받은 gcode 로 초기화 합니다.(필수)
+- **setEnablePrivacyPolicy(boolean value)**: default 로 `false` 입니다. (선택)
+  - `true` 일 경우, [로그인/회원가입/탈퇴](./로그인-관련) API 이용시 getUserID() 함수가 반환하는 문자열 값을 `undefined_member` 문구로 대체해 NHN DATA 에이스카운터 서버로 전송합니다.
+  - `false` 일 경우, [로그인/회원가입/탈퇴](./로그인-관련) API 이용시 getUserID() 함수가 반환하는 문자열 값을 NHN DATA 에이스카운터 서버로 전송합니다.
+- **setDisableToCollectAdvertisingIdentifier(boolean value)**: default 로 `false` 입니다. (선택)
+  - `true` 일 경우, SDK 내부에서 광고식별자 코드를 실행하지 않습니다.
+    - [setAdvertisingIdentifier](./광고식별자-관련#setadvertisingidentifier) API 로 앱개발자가 수동으로 설정해주기 주기전까지 수집 비허용, 식별코드는 `00000000-0000-0000-0000-000000000000` 으로 간주합니다.
+  - `false` 일 경우, SDK 초기화시 1회 광고식별자 코드를 실행합니다.
+
+### 예제코드
+
+```java
+// in java
+public class AppApplication extends Application {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        AceConfiguration configurationForOne = new AceConfiguration.AceConfigurationBuilderForOne(this)
+                        .setDebug(true)
+                        .setGather(true)
+                        .setKey("YOUR_ACECOUNTER_GCODE")
+                        .setEnablePrivacyPolicy(false)
+                        .setDisableToCollectAdvertisingIdentifier(false)
+                        .build();
+        ACSDK.configure(configurationForOne);
+    }
+}
+```
+
+```kotlin
+// in kotlin
+class MyApplication : MultiDexApplication() {
+    override fun onCreate() {
+        super.onCreate()
+
+        val configurationForOne = AceConfiguration.AceConfigurationBuilderForOne(this)
+            .setDebug(true)
+            .setGather(true)
+            .setKey("YOUR_ACECOUNTER_GCODE")
+            .setEnablePrivacyPolicy(false)
+            .setDisableToCollectAdvertisingIdentifier(false)
+            .build()
+        ACSDK.configure(configurationForOne);
+    }
+}
+```
 
 ### configure
 
@@ -188,6 +255,7 @@ public static void configureWithCallback(@NonNull final AceConfiguration configu
 ### 예제코드
 
 ```java
+// in java
 AceConfiguration configuration = new AceConfiguration.AceConfigurationBuilderForOne(this)
                                                         .setKey("YOUR_ACECOUNTER_GCODE")
                                                         .build();
